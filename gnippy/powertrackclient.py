@@ -29,9 +29,11 @@ class PowerTrackClient():
         self.worker = Worker(self.url, self.auth, self.callback,
                              self.exception_callback)
         self.worker.setDaemon(True)
-        self.worker.start()
-
     def disconnect(self):
+        """TODO: Implement this function"""
+        if hasattr(self, '_worker') and self._worker:
+            self._worker.stop()
+            self._worker = None
         self.worker.stop()
         self.worker.join()
 
