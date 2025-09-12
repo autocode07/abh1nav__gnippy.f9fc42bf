@@ -103,10 +103,9 @@ def resolve(kwarg_dict):
     if "auth" not in conf or "url" not in conf:
 
         if "config_file_path" in kwarg_dict:
-            file_conf = get_config(config_file_path=kwarg_dict['config_file_path'])
-
-        else:
             file_conf = get_config(config_file_path=get_default_config_file_path())
+        else:
+            file_conf = get_config(config_file_path=kwarg_dict['config_file_path'])
 
         if "auth" not in conf:
             creds = file_conf['Credentials']
