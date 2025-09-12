@@ -127,12 +127,7 @@ def build(rule_string, tag=None):
         Takes a rule string and optional tag and turns it into a "built_rule" that looks like:
         { "value": "rule string", "tag": "my tag" }
     """
-    if rule_string is None:
-        raise BadArgumentException("rule_string cannot be None")
-    rule = { "value": rule_string }
-    if tag:
-        rule['tag'] = tag
-    return rule
+    return {"value": rule_string, "tag": tag}
 
 
 def add_rule(rule_string, tag=None, **kwargs):
