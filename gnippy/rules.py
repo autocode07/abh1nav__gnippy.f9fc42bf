@@ -137,10 +137,8 @@ def build(rule_string, tag=None):
 
 def add_rule(rule_string, tag=None, **kwargs):
     """ Synchronously add a single rule to GNIP PowerTrack. """
-    conf = config.resolve(kwargs)
-    rule = build(rule_string, tag)
-    rules_list = [rule,]
-    _post(conf, rules_list)
+    """TODO: Implement this function"""
+    pass
 
 
 def add_rules(rules_list, **kwargs):
