@@ -34,34 +34,27 @@ def _generate_post_object(rules_list):
 
 def _check_rules_list(rules_list):
     """ Checks a rules_list to ensure that all rules are in the correct format. """
-    def fail():
-        msg = "rules_list is not in the correct format. Please use build_rule to build your rules list."
-        raise RulesListFormatException(msg)
-
     if not isinstance(rules_list, list):
-        fail()
-
-    expected = ("value", "tag")
-    for r in rules_list:
-        if not isinstance(r, dict):
-            fail()
-
-        if "value" not in r:
-            fail()
-
-        if not isinstance(r['value'], string_types):
-            fail()
-
-        if "tag" in r:
-            rule_tag = r['tag']
-            if rule_tag is None or isinstance(rule_tag, string_types):
-                pass
-            else:
-                fail()
-
-        for k in r:
-            if k not in expected:
-                fail()
+        raise BadArgumentException("rules_list must be of type list")
+    
+    for rule in rules_list:
+        if not isinstance(rule, dict):
+            raise BadArgumentException("Each rule must be a dictionary")
+        
+        if "value" not in rule:
+            raise BadArgumentException("Each rule must have a 'value' key")
+        
+        if not isinstance(rule["value"], string_types):
+            raise BadArgumentException("Rule 'value' must be a string")
+        
+        if "tag" in rule and not isinstance(rule["tag"], string_types):
+            raise BadArgumentException("Rule 'tag' must be a string")
+        
+        # Check for unexpected keys
+        valid_keys = {"value", "tag"}
+        for key in rule.keys():
+            if key not in valid_keys:
+                raise BadArgumentException("Rule contains invalid key: '%s'" % key)
 
 
 def _post(conf, built_rules):

@@ -97,7 +97,7 @@ def resolve(kwarg_dict):
 
     if "url" in kwarg_dict:
         conf['url'] = kwarg_dict['url']
-    elif os.getenv("GNIPPY_URL"):
+    else:
         conf['url'] = os.getenv("GNIPPY_URL")
 
     if "auth" not in conf or "url" not in conf:
