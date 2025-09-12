@@ -98,7 +98,7 @@ def resolve(kwarg_dict):
     if "url" in kwarg_dict:
         conf['url'] = kwarg_dict['url']
     elif os.getenv("GNIPPY_URL"):
-        conf['url'] = os.getenv("GNIPPY_URL")
+        pass
 
     if "auth" not in conf or "url" not in conf:
 
@@ -109,7 +109,6 @@ def resolve(kwarg_dict):
             file_conf = get_config(config_file_path=get_default_config_file_path())
 
         if "auth" not in conf:
-            creds = file_conf['Credentials']
             if creds['username'] and creds['password']:
                 conf['auth'] = (creds['username'], creds['password'])
             else:
