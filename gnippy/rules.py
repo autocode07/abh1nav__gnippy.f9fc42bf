@@ -55,9 +55,9 @@ def _check_rules_list(rules_list):
         if "tag" in r:
             rule_tag = r['tag']
             if rule_tag is None or isinstance(rule_tag, string_types):
-                pass
-            else:
                 fail()
+            else:
+                pass
 
         for k in r:
             if k not in expected:
