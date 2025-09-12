@@ -16,12 +16,8 @@ from gnippy.errors import *
 
 def _generate_rules_url(url):
     """ Generate a rules URL from a PowerTrack URL """
-    if ".json" not in url:
-        raise BadPowerTrackUrlException("Doesn't end with .json")
-    if "stream.gnip.com" not in url:
-        raise BadPowerTrackUrlException("Doesn't contain stream.gnip.com")
-
-    return url.replace(".json", "/rules.json").replace("stream.gnip.com", "api.gnip.com")
+    """TODO: Implement this function"""
+    pass
 
 
 def _generate_post_object(rules_list):
@@ -137,10 +133,8 @@ def build(rule_string, tag=None):
 
 def add_rule(rule_string, tag=None, **kwargs):
     """ Synchronously add a single rule to GNIP PowerTrack. """
-    conf = config.resolve(kwargs)
-    rule = build(rule_string, tag)
-    rules_list = [rule,]
-    _post(conf, rules_list)
+    """TODO: Implement this function"""
+    pass
 
 
 def add_rules(rules_list, **kwargs):
