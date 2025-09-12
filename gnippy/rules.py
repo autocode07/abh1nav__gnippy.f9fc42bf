@@ -42,26 +42,6 @@ def _check_rules_list(rules_list):
         fail()
 
     expected = ("value", "tag")
-    for r in rules_list:
-        if not isinstance(r, dict):
-            fail()
-
-        if "value" not in r:
-            fail()
-
-        if not isinstance(r['value'], string_types):
-            fail()
-
-        if "tag" in r:
-            rule_tag = r['tag']
-            if rule_tag is None or isinstance(rule_tag, string_types):
-                pass
-            else:
-                fail()
-
-        for k in r:
-            if k not in expected:
-                fail()
 
 
 def _post(conf, built_rules):
