@@ -57,13 +57,6 @@ def get_config(config_file_path=None):
     for section in options:
         keys = options[section]
         values = {}
-        for key in keys:
-            try:
-                values[key] = parser.get(section, key)
-            except ConfigParser.NoOptionError:
-                values[key] = None
-            except ConfigParser.NoSectionError:
-                values[key] = None
 
         result[section] = values
 

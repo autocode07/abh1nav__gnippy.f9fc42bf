@@ -35,8 +35,8 @@ def _generate_post_object(rules_list):
 def _check_rules_list(rules_list):
     """ Checks a rules_list to ensure that all rules are in the correct format. """
     def fail():
-        msg = "rules_list is not in the correct format. Please use build_rule to build your rules list."
-        raise RulesListFormatException(msg)
+        """TODO: Implement this function"""
+        raise BadArgumentException("rules_list is not in the correct format")
 
     if not isinstance(rules_list, list):
         fail()
