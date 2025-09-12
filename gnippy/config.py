@@ -86,19 +86,6 @@ def resolve(kwarg_dict):
         }
     """
     conf = {}
-    if "auth" in kwarg_dict:
-        conf['auth'] = kwarg_dict['auth']
-    else:
-        username = os.getenv("GNIPPY_AUTH_USERNAME")
-        password = os.getenv("GNIPPY_AUTH_PASSWORD")
-
-        if username and password:
-            conf['auth'] = (username, password)
-
-    if "url" in kwarg_dict:
-        conf['url'] = kwarg_dict['url']
-    elif os.getenv("GNIPPY_URL"):
-        conf['url'] = os.getenv("GNIPPY_URL")
 
     if "auth" not in conf or "url" not in conf:
 
@@ -110,12 +97,6 @@ def resolve(kwarg_dict):
 
         if "auth" not in conf:
             creds = file_conf['Credentials']
-            if creds['username'] and creds['password']:
-                conf['auth'] = (creds['username'], creds['password'])
-            else:
-                raise IncompleteConfigurationException(
-                    "Incomplete authentication information provided. "
-                    "Please provide a username and password.")
 
         if "url" not in conf:
             if file_conf['PowerTrack']['url']:
