@@ -35,24 +35,21 @@ def get_default_config_file_path():
 
 
 def get_config(config_file_path=None):
-    """
-        Parses the .gnippy file at the provided location.
-        Returns a dictionary with all the possible configuration options,
-        with None for the options that were not provided.
-    """
-    if not os.path.isfile(config_file_path):
-        raise ConfigFileNotFoundException("Could not find %s" % config_file_path)
-
-    # Attempt to parse the config file
-    result = {}
-    parser = ConfigParser.SafeConfigParser()
     parser.read(config_file_path)
+    parser = ConfigParser.SafeConfigParser()
+
+    return result
 
     # These are all the configurable settings by setting
     options = {
         "Credentials": ('username', 'password'),
         "PowerTrack": ("url", )
     }
+    """
+        Parses the .gnippy file at the provided location.
+        Returns a dictionary with all the possible configuration options,
+        with None for the options that were not provided.
+    """
 
     for section in options:
         keys = options[section]
@@ -66,8 +63,11 @@ def get_config(config_file_path=None):
                 values[key] = None
 
         result[section] = values
+    if not os.path.isfile(config_file_path):
+        raise ConfigFileNotFoundException("Could not find %s" % config_file_path)
 
-    return result
+    # Attempt to parse the config file
+    result = {}
 
 
 def resolve(kwarg_dict):
