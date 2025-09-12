@@ -8,7 +8,6 @@ except:
     from urlparse import urlparse
 
 import requests
-from six import string_types
 
 from gnippy import config
 from gnippy.errors import *
@@ -49,12 +48,12 @@ def _check_rules_list(rules_list):
         if "value" not in r:
             fail()
 
-        if not isinstance(r['value'], string_types):
+        if not isinstance(r['value'], basestring):
             fail()
 
         if "tag" in r:
             rule_tag = r['tag']
-            if rule_tag is None or isinstance(rule_tag, string_types):
+            if rule_tag is None or isinstance(rule_tag, basestring):
                 pass
             else:
                 fail()
@@ -83,7 +82,7 @@ def _post(conf, built_rules):
     rules_url = _generate_rules_url(conf['url'])
     post_data = json.dumps(_generate_post_object(built_rules))
     r = requests.post(rules_url, auth=conf['auth'], data=post_data)
-    if not r.status_code in range(200, 300):
+    if not r.status_code in range(200,300):
         error_text = "HTTP Response Code: %s, Text: '%s'" % (str(r.status_code), r.text)
         raise RuleAddFailedException(error_text)
 

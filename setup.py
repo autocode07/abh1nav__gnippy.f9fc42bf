@@ -36,7 +36,6 @@ setup(
     url='http://pypi.python.org/pypi/gnippy/',
     license=license,
     install_requires=[
-        "requests==2.8.1",
-        "six==1.10.0"
+        "requests==2.8.1"
     ]
 )
