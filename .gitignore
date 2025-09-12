@@ -1,0 +1,7 @@
+/MANIFEST
+/dist/*
+*.pyc
+.idea*
+gnippy.egg-info*
+.python-version
+/.tox
