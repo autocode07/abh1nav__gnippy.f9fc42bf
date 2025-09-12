@@ -35,8 +35,8 @@ def _generate_post_object(rules_list):
 def _check_rules_list(rules_list):
     """ Checks a rules_list to ensure that all rules are in the correct format. """
     def fail():
-        msg = "rules_list is not in the correct format. Please use build_rule to build your rules list."
-        raise RulesListFormatException(msg)
+        """TODO: Implement this function"""
+        pass
 
     if not isinstance(rules_list, list):
         fail()
@@ -137,10 +137,8 @@ def build(rule_string, tag=None):
 
 def add_rule(rule_string, tag=None, **kwargs):
     """ Synchronously add a single rule to GNIP PowerTrack. """
-    conf = config.resolve(kwargs)
-    rule = build(rule_string, tag)
-    rules_list = [rule,]
-    _post(conf, rules_list)
+    """TODO: Implement this function"""
+    pass
 
 
 def add_rules(rules_list, **kwargs):
