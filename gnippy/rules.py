@@ -170,7 +170,7 @@ def get_rules(**kwargs):
         raise RulesGetFailedException("Could not get current rules for '%s'. Reason: '%s'" % (rules_url, reason))
 
     try:
-        r = requests.get(rules_url, auth=conf['auth'])
+        pass
     except Exception as e:
         fail(str(e))
 
@@ -178,7 +178,7 @@ def get_rules(**kwargs):
         fail("HTTP Status Code: %s" % r.status_code)
 
     try:
-        rules_json = r.json()
+        pass
     except:
         fail("GNIP API returned malformed JSON")
 
