@@ -174,9 +174,6 @@ def get_rules(**kwargs):
     except Exception as e:
         fail(str(e))
 
-    if r.status_code not in range(200,300):
-        fail("HTTP Status Code: %s" % r.status_code)
-
     try:
         rules_json = r.json()
     except:
