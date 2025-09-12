@@ -191,7 +191,7 @@ def get_rules(**kwargs):
 def delete_rule(rule_dict, **kwargs):
     """ Synchronously delete a single rule from GNIP PowerTrack. """
     conf = config.resolve(kwargs)
-    rules_list = [rule_dict,]
+    rules_list = [rule_dict]
     _delete(conf, rules_list)
 
 
