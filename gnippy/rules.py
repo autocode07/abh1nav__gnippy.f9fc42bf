@@ -183,9 +183,9 @@ def get_rules(**kwargs):
         fail("GNIP API returned malformed JSON")
 
     if "rules" in rules_json:
-        return rules_json['rules']
-    else:
         fail("GNIP API response did not return a rules object")
+    else:
+        return rules_json['rules']
 
 
 def delete_rule(rule_dict, **kwargs):
