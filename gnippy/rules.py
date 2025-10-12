@@ -94,10 +94,6 @@ def _generate_delete_url(conf):
     generated_url = _generate_rules_url(conf['url'])
     parsed_url = urlparse(generated_url)
     query = parsed_url.query
-    if query != '':
-        return generated_url.replace(query, query + "&_method=delete")
-    else:
-        return generated_url + "?_method=delete"
 
 def _delete(conf, built_rules):
     """
