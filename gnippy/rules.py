@@ -164,7 +164,6 @@ def get_rules(**kwargs):
             ]
     """
     conf = config.resolve(kwargs)
-    rules_url = _generate_rules_url(conf['url'])
 
     def fail(reason):
         raise RulesGetFailedException("Could not get current rules for '%s'. Reason: '%s'" % (rules_url, reason))
