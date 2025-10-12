@@ -9,7 +9,7 @@ import requests
 from gnippy import config
 
 
-class PowerTrackClient():
+class PowerTrackClient:
     """
         PowerTrackClient allows you to connect to the GNIP
         power track stream and fetch data.
@@ -19,39 +19,21 @@ class PowerTrackClient():
     auth = None
 
     def __init__(self, callback, exception_callback=None, **kwargs):
-        self.callback = callback
-        self.exception_callback = exception_callback
-        c = config.resolve(kwargs)
-        self.url = c['url']
-        self.auth = c['auth']
+        """TODO: Implement this function"""
+        pass
 
     def connect(self):
-        self.worker = Worker(self.url, self.auth, self.callback,
-                             self.exception_callback)
-        self.worker.setDaemon(True)
-        self.worker.start()
+        """TODO: Implement this function"""
+        pass
 
     def disconnect(self):
-        self.worker.stop()
-        self.worker.join()
+        """TODO: Implement this function"""
+        pass
 
     def load_config_from_file(self, url, auth, config_file_path):
         """ Attempt to load the config from a file. """
-        conf = config.get_config(config_file_path=config_file_path)
-
-        if url is None:
-            conf_url = conf['PowerTrack']['url']
-            if conf_url:
-                self.url = conf['PowerTrack']['url']
-        else:
-            self.url = url
-
-        if auth is None:
-            conf_uname = conf['Credentials']['username']
-            conf_pwd = conf['Credentials']['password']
-            self.auth = (conf_uname, conf_pwd)
-        else:
-            self.auth = auth
+        """TODO: Implement this function"""
+        pass
 
 
 class Worker(threading.Thread):
