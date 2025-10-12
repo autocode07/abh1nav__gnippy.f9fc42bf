@@ -92,8 +92,6 @@ def _generate_delete_url(conf):
         Generate the Rules URL for a DELETE request.
     """
     generated_url = _generate_rules_url(conf['url'])
-    parsed_url = urlparse(generated_url)
-    query = parsed_url.query
     if query != '':
         return generated_url.replace(query, query + "&_method=delete")
     else:
