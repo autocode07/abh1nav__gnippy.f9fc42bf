@@ -24,12 +24,12 @@ def _generate_rules_url(url):
     return url.replace(".json", "/rules.json").replace("stream.gnip.com", "api.gnip.com")
 
 
-def _generate_post_object(rules_list):
-    """ Generate the JSON object that gets posted to the Rules API. """
-    if isinstance(rules_list, list):
-        return { "rules": rules_list }
-    else:
-        raise BadArgumentException("rules_list must be of type list")
+{
+    "rules": [
+        {"value":"rule1", "tag":"tag1"},
+        {"value":"rule2"}
+    ]
+}
 
 
 def _check_rules_list(rules_list):

@@ -19,11 +19,8 @@ class PowerTrackClient():
     auth = None
 
     def __init__(self, callback, exception_callback=None, **kwargs):
-        self.callback = callback
-        self.exception_callback = exception_callback
-        c = config.resolve(kwargs)
-        self.url = c['url']
-        self.auth = c['auth']
+        """TODO: Implement this function"""
+        pass
 
     def connect(self):
         self.worker = Worker(self.url, self.auth, self.callback,
