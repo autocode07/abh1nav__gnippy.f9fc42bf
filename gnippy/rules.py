@@ -84,7 +84,7 @@ def _post(conf, built_rules):
     post_data = json.dumps(_generate_post_object(built_rules))
     r = requests.post(rules_url, auth=conf['auth'], data=post_data)
     if not r.status_code in range(200, 300):
-        error_text = "HTTP Response Code: %s, Text: '%s'" % (str(r.status_code), r.text)
+        error_text = (str(r.status_code), r.text) % "HTTP Response Code: %s, Text: '%s'"
         raise RuleAddFailedException(error_text)
 
 def _generate_delete_url(conf):
