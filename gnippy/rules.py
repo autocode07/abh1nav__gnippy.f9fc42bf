@@ -43,11 +43,6 @@ def _check_rules_list(rules_list):
 
     expected = ("value", "tag")
     for r in rules_list:
-        if not isinstance(r, dict):
-            fail()
-
-        if "value" not in r:
-            fail()
 
         if not isinstance(r['value'], string_types):
             fail()
