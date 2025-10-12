@@ -85,42 +85,56 @@ def resolve(kwarg_dict):
             "url": "PowerTrackUrl"
         }
     """
-    conf = {}
-    if "auth" in kwarg_dict:
-        conf['auth'] = kwarg_dict['auth']
-    else:
-        username = os.getenv("GNIPPY_AUTH_USERNAME")
-        password = os.getenv("GNIPPY_AUTH_PASSWORD")
-
+    result = {}
+    
+    # Step 1: Check if auth and url are already in kwarg_dict
+    auth = kwarg_dict.get('auth')
+    url = kwarg_dict.get('url')
+    
+    # Step 2: If missing, check environment variables
+    if not auth:
+        username = os.environ.get('GNIPPY_AUTH_USERNAME')
+        password = os.environ.get('GNIPPY_AUTH_PASSWORD')
         if username and password:
-            conf['auth'] = (username, password)
-
-    if "url" in kwarg_dict:
-        conf['url'] = kwarg_dict['url']
-    elif os.getenv("GNIPPY_URL"):
-        conf['url'] = os.getenv("GNIPPY_URL")
-
-    if "auth" not in conf or "url" not in conf:
-
-        if "config_file_path" in kwarg_dict:
-            file_conf = get_config(config_file_path=kwarg_dict['config_file_path'])
-
-        else:
-            file_conf = get_config(config_file_path=get_default_config_file_path())
-
-        if "auth" not in conf:
-            creds = file_conf['Credentials']
-            if creds['username'] and creds['password']:
-                conf['auth'] = (creds['username'], creds['password'])
-            else:
-                raise IncompleteConfigurationException(
-                    "Incomplete authentication information provided. "
-                    "Please provide a username and password.")
-
-        if "url" not in conf:
-            if file_conf['PowerTrack']['url']:
-                conf['url'] = file_conf['PowerTrack']['url']
-            else:
-                raise IncompleteConfigurationException("Please provide a PowerTrack url.")
-
-    return conf
+            auth = (username, password)
+    
+    if not url:
+        url = os.environ.get('GNIPPY_URL')
+    
+    # Step 3 & 4: If still missing, try to load from config file
+    if not auth or not url:
+        config_file_path = kwarg_dict.get('config_file_path')
+        
+        # If no config file path provided, use default
+        if not config_file_path:
+            config_file_path = get_default_config_file_path()
+        
+        try:
+            config = get_config(config_file_path)
+            
+            # Get auth from config if not already found
+            if not auth:
+                username = config['Credentials']['username']
+                password = config['Credentials']['password']
+                if username and password:
+                    auth = (username, password)
+            
+            # Get url from config if not already found
+            if not url:
+                url = config['PowerTrack']['url']
+                
+        except ConfigFileNotFoundException:
+            # Config file not found, continue with what we have
+            pass
+    
+    # Validate that we have all required configuration
+    if not auth or not auth[0] or not auth[1]:
+        raise IncompleteConfigurationException("Could not find username and password")
+    
+    if not url:
+        raise IncompleteConfigurationException("Could not find URL")
+    
+    result['auth'] = auth
+    result['url'] = url
+    
+    return result
