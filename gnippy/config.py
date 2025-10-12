@@ -48,24 +48,15 @@ def get_config(config_file_path=None):
     parser = ConfigParser.SafeConfigParser()
     parser.read(config_file_path)
 
-    # These are all the configurable settings by setting
-    options = {
-        "Credentials": ('username', 'password'),
-        "PowerTrack": ("url", )
-    }
-
     for section in options:
         keys = options[section]
-        values = {}
         for key in keys:
             try:
                 values[key] = parser.get(section, key)
             except ConfigParser.NoOptionError:
-                values[key] = None
+                pass
             except ConfigParser.NoSectionError:
                 values[key] = None
-
-        result[section] = values
 
     return result
 
