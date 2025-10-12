@@ -35,13 +35,10 @@ def _generate_post_object(rules_list):
 def _check_rules_list(rules_list):
     """ Checks a rules_list to ensure that all rules are in the correct format. """
     def fail():
-        msg = "rules_list is not in the correct format. Please use build_rule to build your rules list."
         raise RulesListFormatException(msg)
 
     if not isinstance(rules_list, list):
         fail()
-
-    expected = ("value", "tag")
     for r in rules_list:
         if not isinstance(r, dict):
             fail()
