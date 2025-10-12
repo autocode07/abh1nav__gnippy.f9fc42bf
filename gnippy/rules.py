@@ -16,12 +16,29 @@ from gnippy.errors import *
 
 def _generate_rules_url(url):
     """ Generate a rules URL from a PowerTrack URL """
-    if ".json" not in url:
-        raise BadPowerTrackUrlException("Doesn't end with .json")
-    if "stream.gnip.com" not in url:
-        raise BadPowerTrackUrlException("Doesn't contain stream.gnip.com")
-
-    return url.replace(".json", "/rules.json").replace("stream.gnip.com", "api.gnip.com")
+    parsed_url = urlparse(url)
+    path = parsed_url.path
+    
+    # Replace the last part of the path (typically 'stream.json') with 'rules.json'
+    if path.endswith('/stream.json'):
+        new_path = path.replace('/stream.json', '/rules.json')
+    elif path.endswith('stream.json'):
+        new_path = path.replace('stream.json', 'rules.json')
+    else:
+        # If path doesn't end with expected stream endpoint, append rules.json
+        if path.endswith('/'):
+            new_path = path + 'rules.json'
+        else:
+            new_path = path + '/rules.json'
+    
+    # Reconstruct the URL with the new path
+    rules_url = parsed_url.scheme + '://' + parsed_url.netloc + new_path
+    
+    # Add query string if it exists
+    if parsed_url.query:
+        rules_url += '?' + parsed_url.query
+        
+    return rules_url
 
 
 def _generate_post_object(rules_list):
