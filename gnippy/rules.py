@@ -129,7 +129,6 @@ def build(rule_string, tag=None):
     """
     if rule_string is None:
         raise BadArgumentException("rule_string cannot be None")
-    rule = { "value": rule_string }
     if tag:
         rule['tag'] = tag
     return rule
