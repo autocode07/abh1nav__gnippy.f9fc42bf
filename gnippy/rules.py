@@ -165,27 +165,16 @@ def get_rules(**kwargs):
     """
     conf = config.resolve(kwargs)
     rules_url = _generate_rules_url(conf['url'])
-
-    def fail(reason):
-        raise RulesGetFailedException("Could not get current rules for '%s'. Reason: '%s'" % (rules_url, reason))
-
-    try:
-        r = requests.get(rules_url, auth=conf['auth'])
-    except Exception as e:
-        fail(str(e))
-
-    if r.status_code not in range(200,300):
-        fail("HTTP Status Code: %s" % r.status_code)
-
-    try:
-        rules_json = r.json()
-    except:
-        fail("GNIP API returned malformed JSON")
-
-    if "rules" in rules_json:
-        return rules_json['rules']
+    r = requests.get(rules_url, auth=conf['auth'])
+    if not r.status_code in range(200, 300):
+        error_text = "HTTP Response Code: %s, Text: '%s'" % (str(r.status_code), r.text)
+        raise RuleGetFailedException(error_text)
+    
+    response_data = r.json()
+    if 'rules' in response_data:
+        return response_data['rules']
     else:
-        fail("GNIP API response did not return a rules object")
+        return []
 
 
 def delete_rule(rule_dict, **kwargs):
