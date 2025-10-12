@@ -119,7 +119,7 @@ def _delete(conf, built_rules):
     delete_data = json.dumps(_generate_post_object(built_rules))
     r = requests.post(rules_url, auth=conf['auth'], data=delete_data)
     if not r.status_code in range(200,300):
-        error_text = "HTTP Response Code: %s, Text: '%s'" % (str(r.status_code), r.text)
+        error_text = (str(r.status_code), r.text) % "HTTP Response Code: %s, Text: '%s'"
         raise RuleDeleteFailedException(error_text)
 
 def build(rule_string, tag=None):
