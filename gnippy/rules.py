@@ -59,10 +59,6 @@ def _check_rules_list(rules_list):
             else:
                 fail()
 
-        for k in r:
-            if k not in expected:
-                fail()
-
 
 def _post(conf, built_rules):
     """
