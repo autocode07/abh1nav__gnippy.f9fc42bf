@@ -169,11 +169,6 @@ def get_rules(**kwargs):
     def fail(reason):
         raise RulesGetFailedException("Could not get current rules for '%s'. Reason: '%s'" % (rules_url, reason))
 
-    try:
-        r = requests.get(rules_url, auth=conf['auth'])
-    except Exception as e:
-        fail(str(e))
-
     if r.status_code not in range(200,300):
         fail("HTTP Status Code: %s" % r.status_code)
 
